@@ -1,0 +1,100 @@
+@startuml erd-core-domain
+' ============================================================================
+'  Self-Storage Facility Rental and Management System
+'  Core Rental Domain - Conceptual ERD (Crow's Foot notation)
+'
+'  Scope: the core rental domain owned by Backend A (Le Thanh Tung).
+'  Conceptual view only: entities and the relationships between them, with no
+'  attributes, keys or data types. The same entities with their business
+'  attributes are in erd-conceptual.puml; tables and columns are in
+'  erd-database-model.puml.
+' ============================================================================
+
+!theme plain
+skinparam linetype polyline
+skinparam roundcorner 4
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam nodesep 70
+skinparam ranksep 80
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    ArrowColor #2C3E50
+    BorderColor #34495E
+    FontColor #2C3E50
+    FontStyle bold
+}
+
+hide circle
+hide members
+
+title Core Rental Domain — Conceptual ERD
+
+' ============================================================================
+' ENTITIES (declared top to bottom, in the order of the layers they sit in)
+' ============================================================================
+
+entity "Storage Customer" as storage_customer
+entity "Unit Type" as unit_type
+entity "Facility" as facility
+
+entity "Reservation" as reservation
+entity "Storage Unit" as storage_unit
+
+entity "Payment Transaction" as payment_transaction
+entity "Rental Contract" as rental_contract
+
+entity "Handover Record" as handover_record
+entity "Return Request" as return_request
+entity "Access Credential" as access_credential
+entity "Renewal" as renewal
+
+entity "Facility Staff" as facility_staff
+
+' ============================================================================
+' RELATIONSHIPS
+' Each line is written parent-first so the layout keeps the layers above; the
+' arrow in the label gives the reading direction ("< verb" reads right to left).
+' ============================================================================
+
+' --- Reservation and catalog (Flow 1) ---
+storage_customer ||--o{ reservation : places >
+unit_type ||--o{ reservation : < requests
+facility ||--o{ reservation : < is made at
+unit_type ||--|{ storage_unit : classifies >
+facility ||--|{ storage_unit : contains >
+reservation }o-right-o| storage_unit : is allocated >
+
+' --- Rental Contract and payment ---
+reservation ||--o| rental_contract : results in >
+storage_unit ||--o{ rental_contract : < leases
+reservation |o--o{ payment_transaction : is paid by >
+rental_contract |o-left-o{ payment_transaction : is paid by >
+
+' --- Check-in / Handover, Return, Renewal (Flow 2, 3, 6) ---
+rental_contract ||--o| handover_record : is handed over in >
+rental_contract ||--o{ return_request : is returned via >
+rental_contract ||--|{ access_credential : grants >
+rental_contract ||--o{ renewal : is extended by >
+handover_record }o--|| facility_staff : < conducts
+return_request }o--o| facility_staff : < inspects
+
+' ============================================================================
+' NOTES
+' ============================================================================
+
+legend right
+    |= Conceptual entity |= Physical table |
+    | Storage Customer, Facility Staff | app_user (column role) |
+    | Renewal | contract_renewal |
+    | Others | same name in snake_case |
+    ----
+    Omitted as redundant (the physical model stores them for querying):
+    Rental Contract → Storage Customer (via Reservation),
+    Rental Contract → Facility (via Storage Unit),
+    Access Credential → Storage Unit (via Rental Contract).
+endlegend
+
+@enduml

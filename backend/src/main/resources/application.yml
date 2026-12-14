@@ -1,0 +1,104 @@
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /api/v1
+
+spring:
+  config:
+    import: optional:classpath:application-local.yml
+  application:
+    name: self-storage-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/selfstorage?sslmode=prefer}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 120000
+      max-lifetime: 300000
+      keepalive-time: 45000
+
+  jpa:
+    open-in-view: false # Tắt OSIV: trả connection về pool ngay sau khi Service kết thúc
+    hibernate:
+      ddl-auto: ${DDL_AUTO:none} # Flyway quản lý schema; 'none' giúp khởi động app siêu nhanh ở local, có thể override = validate trên prod
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_batch_fetch_size: 25 # Gom N+1 queries thành batch IN (?, ?, ...), giảm 80% RTT mạng
+        jdbc:
+          batch_size: 25 # Tối ưu hóa ghi/cập nhật dữ liệu hàng loạt
+
+  flyway:
+    enabled: true
+    encoding: UTF-8
+    baseline-on-migrate: true
+    validate-on-migrate: false
+    ignore-migration-patterns: "*:missing"
+    locations: classpath:db/migration
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${SPRING_MAIL_USERNAME:${MAIL_USERNAME:}}
+    password: ${SPRING_MAIL_PASSWORD:${MAIL_PASSWORD:}}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+# Google OAuth 2.0 Client ID
+google:
+  client-id: ${GOOGLE_CLIENT_ID:109364799143-s4gsllthdljfshrivptd03aog9jf3bvr.apps.googleusercontent.com}
+
+
+# Cấu hình JWT theo CONVENTIONS.md & API-SPEC.md
+jwt:
+  # Secret key tối thiểu 256-bit (32 bytes) cho HS256
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  access-token-expiration-ms: 900000 # 15 phút (15 * 60 * 1000)
+  refresh-token-expiration-ms: 604800000 # 7 ngày (7 * 24 * 60 * 60 * 1000)
+
+# Swagger UI / OpenAPI docs
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+# VNPay sandbox. Secret thật nằm trong application-local.yml (gitignore).
+payment:
+  mode: ${PAYMENT_MODE:sandbox}
+  vnpay:
+    tmn-code: ${VNPAY_TMN_CODE:8TOIFKCN}
+    hash-secret: ${VNPAY_HASH_SECRET:OHZDTLRUVNLROSCYZVWDONDWMONUDQLP}
+    pay-url: ${VNPAY_PAY_URL:https://sandbox.vnpayment.vn/paymentv2/vpcpay.html}
+    return-url: ${VNPAY_RETURN_URL:http://localhost:8080/api/v1/payments/vnpay/return}
+    frontend-return-url: ${VNPAY_FRONTEND_RETURN:http://localhost:5173/payment/checkout}
+
+# Cấu hình Cửa sổ đặt trước & Danh sách chờ (BR-RES-01, Flow 1)
+booking:
+  max-advance-days: ${BOOKING_MAX_ADVANCE_DAYS:30}
+
+waitlist:
+  max-advance-days: ${WAITLIST_MAX_ADVANCE_DAYS:365}
+
+app:
+  cron:
+    payment-reconciliation:
+      enabled: ${CRON_PAYMENT_RECONCILIATION_ENABLED:true}
+      cron-expression: ${CRON_PAYMENT_RECONCILIATION:0 */15 * * * ?}
+
+
+

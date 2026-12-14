@@ -1,0 +1,925 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  body {
+    @apply bg-[#f2f9f7] text-[#0a1614] antialiased selection:bg-brand-500 selection:text-white;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Đảm bảo toàn bộ các mã hợp đồng/ô kho gắn class font-mono hiển thị đồng bộ Inter (trừ bản in @media print) */
+.font-mono {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Số tiền, %, số đếm: Inter (kế thừa), chữ số cùng độ rộng, khít nhẹ. */
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+/* ========== Enterprise Native <select> Normalization ========== */
+/* Thay mũi tên mặc định của trình duyệt (hay dính sát viền phải) bằng chevron thanh mảnh, đủ padding phải */
+select:not([multiple]):not(.appearance-none) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 1rem 1rem;
+}
+
+select:not([multiple]):not(.appearance-none):not(.bg-transparent) {
+  background-position: right 0.75rem center;
+  padding-right: 2.35rem;
+}
+
+select.bg-transparent:not([multiple]):not(.appearance-none) {
+  background-position: right 0.125rem center;
+  padding-right: 1.5rem;
+}
+
+/* ========== Page Transition Animation ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: fadeInUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ========== Stagger Delays for Cards ========== */
+.stagger-1 { animation-delay: 0.04s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+.stagger-2 { animation-delay: 0.09s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+.stagger-3 { animation-delay: 0.14s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+.stagger-4 { animation-delay: 0.19s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+.stagger-5 { animation-delay: 0.24s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+.stagger-6 { animation-delay: 0.29s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ========== Skeleton Shimmer ========== */
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position:  1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f4f8 25%,
+    #e2e8f0 50%,
+    #f0f4f8 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+
+
+/* Modal Open & Close Transitions */
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.93) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalPopOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.93) translateY(8px);
+  }
+}
+
+.modal-backdrop-enter {
+  animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-backdrop-exit {
+  animation: modalFadeOut 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-panel-enter {
+  animation: modalPopIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-panel-exit {
+  animation: modalPopOut 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ========== Auth Hero 3D Living Animation (Steady, GPU-only, 0-lag) ========== */
+@keyframes heroSubtleBreath {
+  0%, 100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.025) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroLightSheen {
+  0%, 45% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  58% {
+    opacity: 0.35;
+  }
+  82% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(250%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heroQrLaser {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(0, 16px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroNeonPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes heroUnitGlow {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes heroParticleRise {
+  0% {
+    transform: translate3d(0, 8px, 0) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(0, -34px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.hero-ken-burns {
+  will-change: transform;
+  animation: heroSubtleBreath 12s ease-in-out infinite;
+}
+
+.hero-steady-tilt {
+  will-change: transform;
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-light-sheen {
+  will-change: transform, opacity;
+  animation: heroLightSheen 5.2s ease-in-out infinite;
+}
+
+.hero-qr-laser {
+  will-change: transform, opacity;
+  animation: heroQrLaser 2.2s ease-in-out infinite;
+}
+
+.hero-neon-pulse {
+  will-change: transform, opacity;
+  animation: heroNeonPulse 2.8s ease-in-out infinite;
+}
+
+.hero-unit-glow {
+  will-change: opacity;
+  animation: heroUnitGlow 3.6s ease-in-out infinite;
+}
+
+.hero-particle-1 {
+  will-change: transform, opacity;
+  animation: heroParticleRise 4.2s ease-in-out infinite;
+}
+
+.hero-particle-2 {
+  will-change: transform, opacity;
+  animation: heroParticleRise 5.2s ease-in-out 1.4s infinite;
+}
+
+.hero-particle-3 {
+  will-change: transform, opacity;
+  animation: heroParticleRise 4.6s ease-in-out 2.5s infinite;
+}
+
+/* ========== Landing Page Pixel-Art & 3D Diorama Animations (60fps GPU) ========== */
+@keyframes pixelDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pixelCoolFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4px, -4px, 0);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, 12px, 0);
+  }
+}
+
+@keyframes pixelBeacon {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.pixel-drop-in {
+  will-change: transform, opacity;
+  animation: pixelDropIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pixel-cool-float-1 {
+  will-change: transform, opacity;
+  animation: pixelCoolFloat 3.4s linear infinite;
+}
+
+.pixel-cool-float-2 {
+  will-change: transform, opacity;
+  animation: pixelCoolFloat 3.8s linear 1.2s infinite;
+}
+
+.pixel-cool-float-3 {
+  will-change: transform, opacity;
+  animation: pixelCoolFloat 3.2s linear 2.3s infinite;
+}
+
+.pixel-beacon {
+  will-change: transform, opacity;
+  animation: pixelBeacon 2s ease-in-out infinite;
+}
+
+/* Font pixel nhẹ cho các nhãn nhỏ trang trí (Tiny5 hỗ trợ đầy đủ tiếng Việt) */
+.font-pixel {
+  font-family: 'Tiny5', 'Be Vietnam Pro', monospace;
+  letter-spacing: 0.04em;
+}
+
+/* Hiệu ứng nhấn nổi nhẹ tay cho nút hành động */
+.btn-tactile {
+  box-shadow: 0 3px 0 0 var(--tactile-shadow, #084369);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 var(--tactile-shadow, #084369);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--tactile-shadow, #084369);
+}
+
+@keyframes heroSceneBreathe {
+  0%, 100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate3d(-0.5%, -0.35%, 0);
+  }
+}
+
+@keyframes heroCloudDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0) scale(0.98);
+  }
+  15% {
+    opacity: 0.42;
+  }
+  80% {
+    opacity: 0.36;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(130px, -6px, 0) scale(1.03);
+  }
+}
+
+@keyframes heroSunbeamSway {
+  0%, 100% {
+    opacity: 0.24;
+    transform: rotate(-1deg) scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: rotate(1.8deg) scale(1.03);
+  }
+}
+
+@keyframes heroLeafFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(-14deg);
+  }
+  15% {
+    opacity: 0.92;
+  }
+  45% {
+    opacity: 0.88;
+    transform: translate3d(-28px, 46px, 0) rotate(22deg);
+  }
+  75% {
+    opacity: 0.65;
+    transform: translate3d(-10px, 98px, 0) rotate(-16deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-42px, 148px, 0) rotate(32deg);
+  }
+}
+
+@keyframes heroWaterSparkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+.hero-scene-breathe {
+  will-change: transform;
+  transform-origin: center bottom;
+  animation: heroSceneBreathe 22s ease-in-out infinite;
+}
+
+.hero-cloud-drift {
+  will-change: transform, opacity;
+  animation: heroCloudDrift 36s linear infinite;
+}
+
+.hero-sunbeam-sway {
+  will-change: transform, opacity;
+  transform-origin: top right;
+  animation: heroSunbeamSway 10s ease-in-out infinite;
+}
+
+.hero-leaf-float {
+  will-change: transform, opacity;
+  animation: heroLeafFloat 10s ease-in-out infinite;
+}
+
+.hero-water-sparkle {
+  will-change: transform, opacity;
+  animation: heroWaterSparkle 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Bản in BOM: chỉ in biểu mẫu, cho phép nhiều trang A4 */
+.bom-print-stack {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 18mm 14mm 18mm 14mm;
+  @bottom-left {
+    content: "Mã biểu: BC-VH-05 · SmartStorage";
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 8.5pt;
+    color: #555555;
+  }
+  @bottom-center {
+    content: "Báo cáo đối soát doanh thu & vận hành";
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 8.5pt;
+    color: #555555;
+  }
+  @bottom-right {
+    content: "Trang " counter(page) " / " counter(pages);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 8.5pt;
+    color: #555555;
+  }
+}
+
+@media print {
+  html,
+  body,
+  #root,
+  .app-shell,
+  .app-shell-main,
+  .app-shell main {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #ffffff !important;
+  }
+
+  aside,
+  nav,
+  header,
+  footer,
+  .no-print,
+  .bom-screen-panels {
+    display: none !important;
+  }
+
+  /* Khi in hợp đồng: Ẩn triệt để giao diện ứng dụng web và chỉ in duy nhất văn bản hợp đồng */
+  body:has(.contract-print-document) #root,
+  body.printing-contract #root,
+  body:has(.contract-print-document) footer,
+  body.printing-contract footer,
+  body:has(.contract-print-document) main,
+  body.printing-contract main {
+    display: none !important;
+  }
+
+  .bom-print-stack,
+  .contract-print-document {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .max-w-7xl {
+    max-width: none !important;
+  }
+
+  .ss-report,
+  .ss-report * {
+    font-family: 'Times New Roman', Times, serif !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    text-rendering: optimizeLegibility !important;
+  }
+
+  .ss-report thead {
+    display: table-header-group;
+  }
+
+  .ss-report tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .contract-print-document,
+  .contract-print-document *,
+  .contract-addendum-page,
+  .contract-addendum-page * {
+    font-family: 'Times New Roman', 'Arial', 'Be Vietnam Pro', serif !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .contract-print-document .font-mono,
+  .contract-addendum-page .font-mono {
+    font-family: 'Courier New', Courier, monospace !important;
+  }
+
+  .ss-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .ss-keep {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+.contract-print-document {
+  display: none;
+}
+
+/* ========== Formal Vietnamese Contract & Ledger PDF Report (Times New Roman) ========== */
+.ss-report {
+  color: #000000;
+  background: #ffffff;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 10.5pt;
+  line-height: 1.38;
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-letterhead {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  gap: 12px;
+  align-items: start;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.ss-brand,
+.ss-motto-top {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.ss-brand-sub {
+  font-size: 10pt;
+  color: #000000;
+  margin-top: 2px;
+}
+
+.ss-motto-sub {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #000000;
+  margin-top: 2px;
+}
+
+.ss-lh-rule {
+  margin: 4px auto 3px;
+  border-bottom: 0.75pt solid #000000;
+}
+
+.ss-lh-rule-sm {
+  width: 84px;
+}
+
+.ss-lh-rule-md {
+  width: 132px;
+}
+
+.ss-lh-meta {
+  font-size: 9pt;
+  font-style: italic;
+  color: #333333;
+}
+
+.ss-title {
+  text-align: center;
+  margin: 10px 0 12px;
+}
+
+.ss-title h1 {
+  font-size: 13.5pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.ss-period {
+  font-size: 10.5pt;
+  font-style: italic;
+  color: #222222;
+  margin: 4px 0 0;
+}
+
+/* Unboxed 2-column Metadata Block (thin horizontal rules only) */
+.ss-meta {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  border-top: 0.75pt solid #000000;
+  border-bottom: 0.75pt solid #000000;
+  font-size: 9.5pt;
+}
+
+.ss-meta td {
+  padding: 4px 6px;
+  border-bottom: 0.5pt solid #d4d4d8;
+  vertical-align: top;
+}
+
+.ss-meta tr:last-child td {
+  border-bottom: none;
+}
+
+.ss-meta-label {
+  width: 17%;
+  color: #444444;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.ss-meta-value {
+  width: 33%;
+  color: #000000;
+  font-weight: 700;
+}
+
+.ss-section {
+  margin-bottom: 14px;
+}
+
+.ss-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 5px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.ss-section-title {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+  text-transform: uppercase;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.ss-unit-note {
+  font-size: 9pt;
+  color: #444444;
+  font-style: italic;
+}
+
+/* Executive Summary: horizontal monochrome Ledger highlights (no vertical borders, no boxes) */
+.ss-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1pt solid #000000;
+  border-bottom: 1pt solid #000000;
+  font-size: 9.5pt;
+}
+
+.ss-summary-table td {
+  padding: 5px 5px;
+  border-bottom: 0.5pt solid #d4d4d8;
+}
+
+.ss-summary-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ss-sum-label {
+  color: #333333;
+  font-weight: 400;
+}
+
+.ss-sum-val {
+  color: #000000;
+  font-weight: 700;
+  padding-right: 12px !important;
+}
+
+/* Ledger Data Tables: monochrome, zero vertical lines, repeat thead, compact single-line rows */
+.ss-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 6px;
+  font-size: 9.2pt;
+  border-top: 1pt solid #000000;
+}
+
+.ss-table-financial {
+  font-size: 8.8pt;
+}
+
+.ss-table .ss-col-facility {
+  width: 28%;
+  text-align: left;
+}
+
+.ss-table thead {
+  display: table-header-group;
+}
+
+.ss-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  page-break-after: auto;
+}
+
+.ss-table th {
+  background: transparent;
+  color: #000000;
+  font-weight: 700;
+  text-align: left;
+  padding: 4.5px 4px;
+  border: none;
+  border-bottom: 0.75pt solid #000000;
+  white-space: nowrap;
+}
+
+.ss-table td {
+  background: transparent;
+  color: #000000;
+  border: none;
+  border-bottom: 0.5pt solid #d4d4d8;
+  padding: 3.5px 4px;
+  vertical-align: top;
+}
+
+.ss-table tr.ss-total-row td {
+  font-weight: 700;
+  color: #000000;
+  border-top: 0.75pt solid #000000;
+  border-bottom: 1.5pt double #000000;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.ss-num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ss-bold {
+  font-weight: 700;
+}
+
+.ss-footnote {
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #444444;
+  margin: 4px 0 0;
+  line-height: 1.35;
+}
+
+.ss-empty {
+  border-top: 0.5pt solid #d4d4d8;
+  border-bottom: 0.5pt solid #d4d4d8;
+  padding: 10px 6px;
+  text-align: center;
+  color: #555555;
+  font-style: italic;
+  font-size: 9.5pt;
+  margin-bottom: 8px;
+}
+
+/* Formal Vietnamese Contract 3-Column Approval Sign-off Block */
+.ss-sign-wrap {
+  margin-top: 22px;
+}
+
+.ss-sign-top-date {
+  text-align: right;
+  font-size: 9.5pt;
+  font-style: italic;
+  color: #222222;
+  margin-bottom: 10px;
+}
+
+.ss-sign {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  text-align: center;
+}
+
+.ss-sign-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ss-sign-role {
+  display: block;
+  font-size: 10pt;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.ss-sign-hint {
+  display: block;
+  font-size: 9pt;
+  color: #333333;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.ss-sign-space {
+  height: 80px;
+}
+
+.ss-sign-dots {
+  font-size: 9pt;
+  color: #555555;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.ss-sign-name {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #000000;
+  margin-top: 4px;
+}
+
+.ss-sign-placeholder {
+  font-size: 9pt;
+  font-style: italic;
+  color: #666666;
+  margin-top: 4px;
+}
+
+.ss-doc-footer {
+  margin-top: 24px;
+  padding-top: 5px;
+  border-top: 0.5pt solid #bbbbbb;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5pt;
+  color: #555555;
+}
+

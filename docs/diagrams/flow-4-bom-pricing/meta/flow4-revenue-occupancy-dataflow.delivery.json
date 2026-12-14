@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ee2afeac-e98e-4134-b456-dc0e0985d608",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "C:\\Dev\\Self-Storage-Facility-Rental-and-Management-System\\.archify\\dataflow-flow4-revenue-occupancy-20261106-163500\\candidate.json",
+  "output": "C:\\Dev\\Self-Storage-Facility-Rental-and-Management-System\\docs\\diagrams\\flow-4-bom-pricing\\flow4-revenue-occupancy-dataflow.html",
+  "specification": {
+    "sha256": "ea13affbee96c080796fcd6bc6ed5b374f2aa44129de68903b5628a2dcc0e49a",
+    "bytes": 13325
+  },
+  "artifact": {
+    "sha256": "7b605a07345938d95726f15889987113a131fc292595cef84a28ad11e6e265fa",
+    "bytes": 860979
+  }
+}
